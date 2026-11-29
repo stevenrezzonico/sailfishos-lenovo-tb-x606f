@@ -34,6 +34,9 @@ ssu ar sailfishos-chum https://repo.sailfishos.org/obs/sailfishos:/chum/5.1_aarc
 ssu ur
 zypper in waydroid waydroid-runner waydroid-sensors waydroid-settings waydroid-gbinder-config-hybris
 waydroid init -i /userdata/system-data/var/lib/waydroid/images   # reuses Ubuntu Touch's images
+# keep only the Sailfish launcher (waydroid-runner); waydroid.desktop is the
+# generic Linux one (show-full-ui). Repeat after waydroid package updates.
+sed -i '/^\[Desktop Entry\]/a NoDisplay=true' /usr/share/applications/waydroid.desktop
 ```
 
 The device config already has what this tablet needs: the gbinder config for
