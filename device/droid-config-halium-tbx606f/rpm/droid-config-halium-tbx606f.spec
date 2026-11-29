@@ -14,6 +14,10 @@
 
 # Wi-Fi only tablet
 %define remove_modem 1
+# Needed even without a modem: droid-configs.inc emits an empty shell `if`
+# block (a syntax error) when no ofono macros are set. Same values as Volla.
+%define ofono_enable_plugins bluez5,hfp_ag_bluez5
+%define ofono_disable_plugins bluez4,dun_gw_bluez4,hfp_ag_bluez4,hfp_bluez4,dun_gw_bluez5,hfp_bluez5
 
 %define disable_tools 1
 

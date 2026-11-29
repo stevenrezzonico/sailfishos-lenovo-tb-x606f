@@ -12,6 +12,8 @@ mkdir -p "$O"
 set -eu
 P=$1 RELEASE=$2 NAME=$3 O=$4
 cd "$O"
+# refresh the local repo's metadata (mb2's output dir may lag behind)
+createrepo_c -q --update "$HOME/sfos/rpms"
 sudo mic create loop --arch=aarch64 \
 	--tokenmap=ARCH:aarch64,RELEASE:$RELEASE,LOCALREPO:$HOME/sfos/rpms \
 	--record-pkgs=name,url --outdir="$O/$NAME" \
