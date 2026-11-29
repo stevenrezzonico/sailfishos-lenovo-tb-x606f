@@ -6,12 +6,28 @@ It runs on the same Halium 9 Android system image, kernel and vendor partition
 as Ubuntu Touch ("Sailfish on Halium", like Volla's Halium ports), with the
 hybris middleware rebuilt for Android 9. Phase 0 findings: [PHASE0.md](PHASE0.md).
 
-**Status (2026-11-29):** boots on the tablet to the Sailfish lockscreen.
-Two first-boot fixes were needed: display device nodes for group `video`
-(`71-tbx606f-sailfish.rules`) and a hwcomposer-plugin patch for the Halium 9
-HWC2 compat layer (`packages/qt5-qpa-hwcomposer-plugin/prepare.sh`). Not yet
-checked: touch, Wi-Fi, audio, sensors; Bluetooth services fail at boot.
-Debug access on the dev install: `tools/sf.sh` (root SSH over USB, 192.168.2.15).
+**Status (2026-11-29):** in daily use on the tablet. Working: display and UI,
+touch, volume keys, audio with volume steps, Wi-Fi, DNS/browser, Bluetooth
+(bluebinder + bluez; pairing untested), accelerometer/auto-rotate, light sensor,
+MediaTek CPU deep idle. A fresh image from this repo boots to the setup wizard
+with no failed units. Not working yet: camera and hardware video (Halium 9
+droidmedia too old for current gst-droid), Waydroid.
+
+Fixes that made it work (all in the build):
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Stuck at the Lenovo logo | `/dev/mtk_disp_mgr` root-only (Android `graphics` group absent) | `71-tbx606f-sailfish.rules` |
+| UI crashes after ~1 s | Halium 9 HWC2 compat layer derefs a null client target | plugin patch + `QPA_HWC_NO_SLOT_CACHE=1` |
+| No DNS | `ANDROID_PARANOID_NETWORK` blocks sockets outside Android's inet group | kernel: off |
+| No user session on a fresh image | no memory cgroup: tmpfiles fails, boot-status wiped | kernel: `CONFIG_MEMCG` |
+| Volume steps ignored | MTK HAL ignores `set_volume()` | `quirks=+no_hw_volume` |
+| Bluetooth fails | no BT address (NVRAM placeholder), missing Android groups | `droid-get-bt-address.sh`, `droid-android-groups.service` |
+| No auto-rotate | no hw-settings, sensors not declared | `hw-settings.ini` |
+| Model "UNKNOWN" | no hw-release / SSU defaults | `droid-hal-version-halium-tbx606f`, `ssu-vendor-data-jolla` |
+
+Debug access on dev installs: build with `DEBUG_SSH_PUBKEY=<key.pub>` and use
+`tools/sf.sh` (root SSH over USB, 192.168.2.15). Release images have none.
 
 ## Layout on the tablet
 
