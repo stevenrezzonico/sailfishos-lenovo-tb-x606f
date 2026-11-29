@@ -5,3 +5,5 @@
 ../tbx606-mcdi.service       usr/lib/systemd/system/multi-user.target.wants/tbx606-mcdi.service
 ../setup-configfs.service    usr/lib/systemd/system/basic.target.wants/setup-configfs.service
 ../droid-android-groups.service  usr/lib/systemd/system/sysinit.target.wants/droid-android-groups.service
+../tbx606-waydroid-fix.service   usr/lib/systemd/system/multi-user.target.wants/tbx606-waydroid-fix.service
+../tbx606-waydroid-fix.path      usr/lib/systemd/system/multi-user.target.wants/tbx606-waydroid-fix.path

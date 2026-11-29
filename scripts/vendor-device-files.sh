@@ -16,6 +16,11 @@ mkdir -p "$P/$HO/vendor/etc/init/hw" "$P/$HO/vendor/lib64/hw" "$P/etc/udev/rules
 cp -v "$UT/$HO/vendor/etc/audio_policy_configuration.xml" "$P/$HO/vendor/etc/"
 cp -v "$UT/$HO/vendor/etc/init/"*.rc "$P/$HO/vendor/etc/init/"
 cp -v "$UT/usr/lib/systemd/system/tbx606-mcdi.service" "$P/usr/lib/systemd/system/"
+# Waydroid: Codec2 ashmem pool + Android time zone (same fix as under UT)
+mkdir -p "$P/usr/libexec/tbx606"
+cp -v "$UT/usr/libexec/tbx606/waydroid-fix" "$P/usr/libexec/tbx606/"
+cp -v "$UT/usr/lib/systemd/system/tbx606-waydroid-fix.path" "$UT/usr/lib/systemd/system/tbx606-waydroid-fix.service" "$P/usr/lib/systemd/system/"
+chmod 755 "$P/usr/libexec/tbx606/waydroid-fix"
 
 tar xzf "$X606" -O --wildcards "*/overlay/system/$HO/vendor/etc/init/hw/init.mt6765.usb.rc" > "$P/$HO/vendor/etc/init/hw/init.mt6765.usb.rc"
 tar xzf "$X606" -O --wildcards "*/overlay/system/$HO/vendor/lib64/hw/gralloc.default.so" > "$P/$HO/vendor/lib64/hw/gralloc.default.so"

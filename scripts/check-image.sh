@@ -9,7 +9,7 @@ echo "== mic warnings/errors:"
 grep -aE 'Warning|Error|error:|failed|scriptlet' "$LOG" | grep -vE 'Retrieving|debuginfo' | sort | uniq -c | sort -rn | head -20
 D_() { /sbin/debugfs -R "$1" "$IMG" 2>/dev/null; }
 echo "== our packages:"
-grep -E 'tbx606f|halium|^libhybris(-libEGL)?\.|android-headers|qt5-qpa-hwcomposer|pulseaudio-modules-droid' "$D/Jolla-tbx606f.packages" | head -20
+grep -E 'tbx606f|halium|gstreamer1.0-droid|jolla-camera|^libhybris(-libEGL)?\.|android-headers|qt5-qpa-hwcomposer|pulseaudio-modules-droid' "$D/Jolla-tbx606f.packages" | head -20
 echo "== checks:"
 printf 'android-rootfs.img: '; D_ 'stat /var/lib/lxc/android/android-rootfs.img' | grep -oE 'Size: [0-9]+' || echo MISSING
 printf 'gbinder.conf: '; D_ 'cat /etc/gbinder.conf' | tr '\n' ' '; echo

@@ -9,9 +9,24 @@ hybris middleware rebuilt for Android 9. Phase 0 findings: [PHASE0.md](PHASE0.md
 **Status (2026-11-29):** in daily use on the tablet. Working: display and UI,
 touch, volume keys, audio with volume steps, Wi-Fi, DNS/browser, Bluetooth
 (bluebinder + bluez; pairing untested), accelerometer/auto-rotate, light sensor,
-MediaTek CPU deep idle. A fresh image from this repo boots to the setup wizard
-with no failed units. Not working yet: camera and hardware video (Halium 9
-droidmedia too old for current gst-droid), Waydroid.
+MediaTek CPU deep idle, front and back camera (gst-droid), Waydroid. A fresh
+image from this repo boots to the setup wizard with no failed units.
+
+### Waydroid (Android apps)
+
+Not in the image (it comes from the community Chum repository). On the tablet,
+as root:
+
+```
+ssu ar sailfishos-chum https://repo.sailfishos.org/obs/sailfishos:/chum/5.1_aarch64/
+ssu ur
+zypper in waydroid waydroid-runner waydroid-sensors waydroid-settings waydroid-gbinder-config-hybris
+waydroid init -i /userdata/system-data/var/lib/waydroid/images   # reuses Ubuntu Touch's images
+```
+
+The device config already has what this tablet needs: the gbinder config for
+the kernel's `anbox-*` binder devices and `tbx606-waydroid-fix` (Codec2 ashmem
+pool, Android time zone; same fix as under Ubuntu Touch).
 
 Fixes that made it work (all in the build):
 
@@ -25,6 +40,8 @@ Fixes that made it work (all in the build):
 | Bluetooth fails | no BT address (NVRAM placeholder), missing Android groups | `droid-get-bt-address.sh`, `droid-android-groups.service` |
 | No auto-rotate | no hw-settings, sensors not declared | `hw-settings.ini` |
 | Model "UNKNOWN" | no hw-release / SSU defaults | `droid-hal-version-halium-tbx606f`, `ssu-vendor-data-jolla` |
+| Camera app does nothing | Jolla's gst-droid needs droidmedia ≥ 0.20260902 (torch API) | droidmedia-devel 0.20260403.0 + gst-droid 0.20251025.0 |
+| Waydroid: Android never boots | Codec2 ION allocator crash on this kernel | `tbx606-waydroid-fix` (from the UT port) |
 
 Debug access on dev installs: build with `DEBUG_SSH_PUBKEY=<key.pub>` and use
 `tools/sf.sh` (root SSH over USB, 192.168.2.15). Release images have none.
