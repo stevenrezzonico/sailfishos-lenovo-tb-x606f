@@ -13,6 +13,12 @@ CONFIG_L2TP=y
 CONFIG_L2TP_IP=y
 CONFIG_L2TP_V3=y
 
+# --- Android "paranoid network": only members of the Android inet group (3003)
+# may open sockets. Nothing in Sailfish's Halium packaging creates that group,
+# so system services (systemd-resolved: every DNS lookup timed out) and the
+# device user had no network. Other Halium Sailfish ports build without it.
+# CONFIG_ANDROID_PARANOID_NETWORK is not set
+
 # --- recommended: iptables LOG target, systemd device cgroup, fanotify
 CONFIG_NETFILTER_XT_TARGET_LOG=y
 CONFIG_CGROUP_DEVICE=y
