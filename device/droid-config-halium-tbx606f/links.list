@@ -1,0 +1,6 @@
+# Symlinks created in sparse/ at build time (scripts/build-pkg.sh), because the
+# project lives on a Windows checkout where git symlinks are unreliable.
+# <link target>  <link path under sparse/>
+../wlan-module-load.service  usr/lib/systemd/system/multi-user.target.wants/wlan-module-load.service
+../tbx606-mcdi.service       usr/lib/systemd/system/multi-user.target.wants/tbx606-mcdi.service
+../setup-configfs.service    usr/lib/systemd/system/basic.target.wants/setup-configfs.service

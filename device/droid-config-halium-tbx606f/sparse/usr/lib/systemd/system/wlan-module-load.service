@@ -1,0 +1,14 @@
+[Unit]
+Description=Enable MediaTek Wi-Fi
+Conflicts=shutdown.target actdead.target
+After=droid-hal-init.service bluebinder.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=120
+ExecStart=/usr/bin/droid/enable-wifi.sh
+ExecStop=/usr/bin/droid/disable-wifi.sh
+
+[Install]
+WantedBy=multi-user.target

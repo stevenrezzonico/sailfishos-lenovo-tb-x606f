@@ -1,0 +1,13 @@
+[Unit]
+Description=Set up the USB gadget for usb-moded
+DefaultDependencies=no
+After=sys-kernel-config.mount
+Before=usb-moded.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /usr/bin/droid/setup-configfs.sh
+
+[Install]
+WantedBy=basic.target

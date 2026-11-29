@@ -1,0 +1,3 @@
+# Scripts and configs run on Linux: keep LF line endings on Windows checkouts.
+* text=auto eol=lf
+*.so binary

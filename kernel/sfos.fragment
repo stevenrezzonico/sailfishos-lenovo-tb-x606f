@@ -1,0 +1,19 @@
+# Sailfish OS additions, applied after the Ubuntu Touch kernel/ut.fragment.
+# Source: mer-hybris/mer-kernel-check (mer_verify_kernel_config), run against
+# the UT kernel config on 2026-11-29. Everything it reported as ERROR, plus a
+# few of its recommended options that Sailfish's userspace uses.
+
+# --- ERROR: netfilter (connman/iptables rules shipped by Sailfish)
+CONFIG_IP_NF_MATCH_RPFILTER=y
+CONFIG_IP6_NF_MATCH_RPFILTER=y
+CONFIG_NF_LOG_IPV4=y
+CONFIG_NF_LOG_IPV6=y
+# --- ERROR: L2TP (connman VPN plugins)
+CONFIG_L2TP=y
+CONFIG_L2TP_IP=y
+CONFIG_L2TP_V3=y
+
+# --- recommended: iptables LOG target, systemd device cgroup, fanotify
+CONFIG_NETFILTER_XT_TARGET_LOG=y
+CONFIG_CGROUP_DEVICE=y
+CONFIG_FANOTIFY=y

@@ -1,0 +1,6 @@
+android-headers https://github.com/Halium/android-headers halium-9.0 00543b4ff3f56a9f96be336df276365aef46f8a2
+libhybris https://github.com/mer-hybris/libhybris master 2b39e63191ad931a8440517f232a5f03beb692d3
+qt5-qpa-hwcomposer-plugin https://github.com/mer-hybris/qt5-qpa-hwcomposer-plugin master 31f4f6506702bd872ac47305fc8f8d75f2bb047b
+pulseaudio-modules-droid-jb2q https://github.com/mer-hybris/pulseaudio-modules-droid-jb2q master aa2f755f6564c304905b7f0db00a221f9fa90678
+droid-config-halium https://github.com/sailfishos-open/droid-config-halium main 89c2d46e8cd13fb06aac827de5621916baec36c0
+droid-hal-configs https://github.com/mer-hybris/droid-hal-configs master 9dbdf14a36c784df1e0a2c4bba09b5bfe4768d75
