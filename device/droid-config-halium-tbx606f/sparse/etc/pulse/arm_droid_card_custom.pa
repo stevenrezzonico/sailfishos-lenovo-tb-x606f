@@ -1,0 +1,5 @@
+# TB-X606F: the MediaTek audio HAL accepts set_volume() but ignores it, so
+# PulseAudio must apply volume in software (else every step is full volume).
+# Included by /etc/pulse/default_sailfish.pa.d/droid.pa instead of its default
+# "load-module module-droid-card rate=48000".
+load-module module-droid-card rate=48000 quirks=+no_hw_volume
