@@ -6,7 +6,12 @@ It runs on the same Halium 9 Android system image, kernel and vendor partition
 as Ubuntu Touch ("Sailfish on Halium", like Volla's Halium ports), with the
 hybris middleware rebuilt for Android 9. Phase 0 findings: [PHASE0.md](PHASE0.md).
 
-**Status:** builds end to end; **not yet booted on the tablet**.
+**Status (2026-11-29):** boots on the tablet to the Sailfish lockscreen.
+Two first-boot fixes were needed: display device nodes for group `video`
+(`71-tbx606f-sailfish.rules`) and a hwcomposer-plugin patch for the Halium 9
+HWC2 compat layer (`packages/qt5-qpa-hwcomposer-plugin/prepare.sh`). Not yet
+checked: touch, Wi-Fi, audio, sensors; Bluetooth services fail at boot.
+Debug access on the dev install: `tools/sf.sh` (root SSH over USB, 192.168.2.15).
 
 ## Layout on the tablet
 
