@@ -10,8 +10,10 @@ write() { echo -n "$2" > "$1"; }
 
 [ -d "$G" ] && exit 0
 mkdir -p "$G/strings/0x409" "$G/configs/b.1/strings/0x409"
-write "$G/idVendor"  "0x18D1"
-write "$G/idProduct" "0xD001"
+# 1D6B:0104 (Linux multifunction gadget): Windows binds 18D1:D001 to an ADB
+# driver instead of RNDIS (found in the UT port's initrd debug shell).
+write "$G/idVendor"  "0x1D6B"
+write "$G/idProduct" "0x0104"
 write "$G/strings/0x409/serialnumber" "$(cat /proc/sys/kernel/random/boot_id | cut -c1-8)"
 write "$G/strings/0x409/manufacturer" "Lenovo"
 write "$G/strings/0x409/product"      "Tab M10 (Sailfish OS)"
