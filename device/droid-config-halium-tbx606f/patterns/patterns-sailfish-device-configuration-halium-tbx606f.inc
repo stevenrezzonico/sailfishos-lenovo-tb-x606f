@@ -7,6 +7,12 @@ Requires: patterns-sailfish-device-adaptation-halium-tbx606f
 Requires: patterns-sailfish-applications
 Requires: patterns-sailfish-ui
 
+# Jolla Store (store-client) + Jolla account, default Store apps. Same as
+# Volla's community ports; none of the license-restricted components
+# (Android App Support, XT9, EAS, Maps) are part of these patterns.
+Requires: patterns-sailfish-store-applications
+Requires: patterns-sailfish-consumer-generic
+
 # Device identity (/etc/hw-release) and SSU defaults: without them ssu-sysinfo
 # reports "hw-release data not found" / "ssu config version 0" and Settings ->
 # WLAN listed no networks although connman had them.
