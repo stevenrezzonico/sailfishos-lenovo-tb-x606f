@@ -24,6 +24,16 @@ if [ -d "$P/device/$N" ]; then
 			ln -sfn "$tgt" "$SRC/sparse/$lnk"
 		done
 	fi
+	# built-in driver list of the Sailfish kernel (scripts/build-boot.sh) plus
+	# kmod's indexes, so libkmod (systemd-modules-load) knows e.g. veth and
+	# xt_CHECKSUM are built in. Sailfish has no depmod; the build host's is used.
+	KB=$HOME/sfos/kbuild/out/kernel
+	if [ -f "$KB/modules.builtin" ] && [ -f "$KB/kernel.release" ]; then
+		KR=$(cat "$KB/kernel.release")
+		mkdir -p "$SRC/sparse/lib/modules/$KR"
+		cp "$KB/modules.builtin" "$SRC/sparse/lib/modules/$KR/"
+		/sbin/depmod -b "$SRC/sparse" "$KR"
+	fi
 	# file modes: everything on /mnt/c shows as 0777 (systemd then warns
 	# "marked executable"), so normalise, then mark the executables
 	find "$SRC/sparse" -type d -exec chmod 755 {} +

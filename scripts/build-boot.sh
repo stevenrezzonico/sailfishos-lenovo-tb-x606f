@@ -20,6 +20,8 @@ die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 [ "${SKIP_KERNEL:-0}" = 1 ] || bash "$UT/scripts/build-kernel.sh"
 K=$OUT/kernel
 grep -q '^CONFIG_L2TP_V3=y' "$K/config" || die "kernel config lacks sfos.fragment"
+# modules.builtin for the rootfs (packaged by the device config, see build-pkg.sh)
+bash "$P/scripts/kernel-modules-builtin.sh" >/dev/null
 
 # Same base cmdline as the UT boot image
 CMDLINE="bootopt=64S3,32N2,64N2 buildvariant=userdebug ${EXTRA_CMDLINE:-}"

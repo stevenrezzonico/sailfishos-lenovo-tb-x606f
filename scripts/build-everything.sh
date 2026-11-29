@@ -10,7 +10,7 @@ rm -rf "$HOME/sfos/rpms.old"
 mkdir -p "$HOME/sfos/rpms"
 bash "$D/fetch-sources.sh"
 bash "$D/prepare-halium-rootfs.sh"
+bash "$D/build-boot.sh"          # first: the device config packages the kernel's modules.builtin
 bash "$D/build-all.sh"
-bash "$D/build-boot.sh"
 bash "$D/build-image.sh"
 bash "$D/check-image.sh"
