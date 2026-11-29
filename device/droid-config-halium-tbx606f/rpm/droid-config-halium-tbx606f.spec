@@ -30,6 +30,10 @@ AutoReqProv: no
 
 Provides: droid-hal
 Provides: droid-hal-tools
+# droid-configs-device's common sparse ships /etc/ofono/binder.conf, which
+# Jolla's ofono-configs-binder also owns (same as Volla's config)
+Provides: ofono-configs-binder
+Provides: ofono-configs
 
 %include droid-configs-device/droid-configs.inc
 %include patterns/patterns-sailfish-device-adaptation-halium-tbx606f.inc

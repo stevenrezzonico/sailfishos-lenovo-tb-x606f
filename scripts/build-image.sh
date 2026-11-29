@@ -8,15 +8,18 @@ RELEASE=${RELEASE:-5.1.0.11}
 NAME=sfos-tbx606f-$RELEASE-$(date +%Y%m%d%H%M)
 O=$HOME/sfos/image
 mkdir -p "$O"
-"$HOME/sfos/sdks/sfossdk/sdk-chroot" bash -s "$P" "$RELEASE" "$NAME" "$O" <<'EOF'
+# the SDK chroot sees $HOME but not /mnt/c
+cp "$P/image/Jolla-tbx606f.ks" "$O/Jolla-tbx606f.ks"
+"$HOME/sfos/sdks/sfossdk/sdk-chroot" bash -s "$RELEASE" "$NAME" "$O" <<'EOF'
 set -eu
-P=$1 RELEASE=$2 NAME=$3 O=$4
+RELEASE=$1 NAME=$2 O=$3
 cd "$O"
 # refresh the local repo's metadata (mb2's output dir may lag behind)
 createrepo_c -q --update "$HOME/sfos/rpms"
 sudo mic create loop --arch=aarch64 \
 	--tokenmap=ARCH:aarch64,RELEASE:$RELEASE,LOCALREPO:$HOME/sfos/rpms \
 	--record-pkgs=name,url --outdir="$O/$NAME" \
-	"$P/image/Jolla-tbx606f.ks" 2>&1 | tee "$O/$NAME.log" | tail -30
+	"$O/Jolla-tbx606f.ks" 2>&1 | tee "$O/$NAME.log" | tail -30
 ls -l "$O/$NAME"
 EOF
+bash "$(dirname "$0")/package-image.sh" "$O/$NAME"
