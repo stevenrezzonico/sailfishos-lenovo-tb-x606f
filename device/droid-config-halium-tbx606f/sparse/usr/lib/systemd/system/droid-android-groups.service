@@ -1,0 +1,13 @@
+[Unit]
+Description=Create Android groups (AIDs) used by hybris services
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target systemd-tmpfiles-setup.service systemd-udev-trigger.service bluetooth.service bluebinder.service systemd-logind.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /usr/bin/droid/droid-android-groups.sh
+
+[Install]
+WantedBy=sysinit.target

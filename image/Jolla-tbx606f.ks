@@ -58,6 +58,11 @@ ssu mode 4
 sed -i /etc/zypp/zypp.conf -e '/^# pkg_gpgcheck =/ c pkg_gpgcheck = off'
 sed -i /etc/zypp/zypper.conf -e '/^# *psCheckAccessDeleted =/ c psCheckAccessDeleted = no'
 
+# The lxc package enables its template unit without an instance, which systemd
+# starts as lxc@multi-user (no such container: failed unit at every boot). The
+# Android container is started by droid-hal-init.service instead.
+rm -f /etc/systemd/system/multi-user.target.wants/lxc@.service
+
 # Halium initrd: mount this rootfs read-write
 touch /.writable_image
 %end
