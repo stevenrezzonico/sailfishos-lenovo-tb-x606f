@@ -1,5 +1,9 @@
 # Sailfish OS for TB-X606F: Phase 0 findings (2026-11-29)
 
+> Historical. Superseded by [README.md](README.md): route C worked, and the
+> camera did not need an Android rebuild (gst-droid 0.20251025.0 against the
+> image's droidmedia API, see README).
+
 ## 1. Kernel config: PASS (config resolves; not compiled yet)
 - `mer_verify_kernel_config` (mer-hybris/mer-kernel-check e6b5764) against the UT
   kernel config (`tab_m10_ubuntu_touch/kernel/config-built`) gave 6 errors, all

@@ -20,6 +20,10 @@ get libhybris https://github.com/mer-hybris/libhybris master
 get qt5-qpa-hwcomposer-plugin https://github.com/mer-hybris/qt5-qpa-hwcomposer-plugin master
 get pulseaudio-modules-droid-jb2q https://github.com/mer-hybris/pulseaudio-modules-droid-jb2q master
 get droid-config-halium https://github.com/sailfishos-open/droid-config-halium main
+# camera/codecs; packages/*/prepare.sh check out the release tags that match
+# the Halium 9 libdroidmedia
+get droidmedia https://github.com/sailfishos/droidmedia master
+get gst-droid https://github.com/sailfishos/gst-droid master
 # shared droid-config packaging, used as droid-configs-device/ by our device config
 get droid-hal-configs https://github.com/mer-hybris/droid-hal-configs master
 mv "$LOCK.new" "$LOCK"

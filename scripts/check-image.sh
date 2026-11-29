@@ -18,4 +18,9 @@ printf 'wait_for_keymaster (want none): '; D_ 'stat /usr/lib/systemd/system/wait
 printf '.writable_image: '; D_ 'stat /.writable_image' | grep -q Inode && echo present || echo MISSING
 printf 'wants links: '; D_ 'ls -l /usr/lib/systemd/system/multi-user.target.wants' | grep -oE '(wlan-module-load|tbx606-mcdi)\.service' | tr '\n' ' '; echo
 printf 'compositor env: '; D_ 'cat /var/lib/environment/compositor/droid-hal-device.conf' | grep -c PLATFORM
+echo "file modes (want 644 for units/config, 755 for scripts):"
+for p in /usr/lib/systemd/system/wlan-module-load.service /etc/firejail/whitelist-common.local \
+         /usr/libexec/tbx606/waydroid-fix /usr/bin/droid/droid-get-bt-address.sh; do
+	printf '  %s %s\n' "$(D_ "stat $p" | grep -oE 'Mode: +[0-7]+' | grep -oE '[0-7]+$')" "$p"
+done
 printf 'users: '; D_ 'cat /etc/passwd' | awk -F: '$3>=1000 && $3<65534 {print $1":"$3}' | tr '\n' ' '; echo

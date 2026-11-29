@@ -6,11 +6,23 @@ It runs on the same Halium 9 Android system image, kernel and vendor partition
 as Ubuntu Touch ("Sailfish on Halium", like Volla's Halium ports), with the
 hybris middleware rebuilt for Android 9. Phase 0 findings: [PHASE0.md](PHASE0.md).
 
-**Status (2026-11-29):** in daily use on the tablet. Working: display and UI,
-touch, volume keys, audio with volume steps, Wi-Fi, DNS/browser, Bluetooth
-(bluebinder + bluez; pairing untested), accelerometer/auto-rotate, light sensor,
-MediaTek CPU deep idle, front and back camera (gst-droid), Waydroid. A fresh
-image from this repo boots to the setup wizard with no failed units.
+**Status (2026-11-29, first day on the device):**
+
+| Area | State |
+|---|---|
+| Display, UI, touch, volume keys | works (user-tested) |
+| Audio with volume steps | works (user-tested) |
+| Wi-Fi, DNS, browser | works (user-tested) |
+| Bluetooth | controller up and scanning; pairing untested; address is MediaTek's NVRAM placeholder 00:00:46:00:00:01 |
+| Accelerometer / auto-rotate, light sensor | sensors detected by sensorfwd; rotation not tested by hand |
+| Camera | gst-droid captures from front and back camera (gst-launch); camera app no longer reports "no cameras", viewfinder not seen yet |
+| Waydroid | Android boots with network (started over SSH); launcher icon not tried |
+| MediaTek CPU deep idle | enabled at boot |
+| Suspend, battery life | untested |
+
+A fresh debug image built from this repo booted to the setup wizard with no
+failed units (before the camera and Waydroid changes); later images passed
+`scripts/check-image.sh` but were not boot-tested.
 
 ### Waydroid (Android apps)
 
@@ -62,15 +74,20 @@ Ubuntu Touch. The boot image includes the tablet's own SCP firmware (from its
 
 ## Build (WSL Debian, user `pmos`)
 
+Once: `scripts/phase0-sdk.sh` (Platform SDK + aarch64 target) and
+`scripts/target-add-repos.sh` (hw:common repo, device-config build deps).
+Then everything in one go:
+
 ```
-scripts/phase0-sdk.sh            # Platform SDK + aarch64 target (once)
-scripts/target-add-repos.sh      # hw:common repo + device-config build deps (once)
+scripts/build-everything.sh      # optional: DEBUG_SSH_PUBKEY=<key.pub> for a debug image
+```
+
+which runs, in order:
+
+```
 scripts/fetch-sources.sh         # upstream sources, pinned in sources.lock
 scripts/prepare-halium-rootfs.sh # Halium 9 system image from the UT port's inputs
-scripts/build-all.sh             # android-headers libhybris qt5-qpa-hwcomposer-plugin
-                                 # pulseaudio-modules-droid-jb2q droid-config-halium halium-android-rootfs
-scripts/target-use-hybris.sh     # swap the target's mesa EGL for our libhybris (once, after libhybris)
-scripts/build-all.sh droid-config-halium-tbx606f
+scripts/build-all.sh             # all packages, swapping the target to hybris EGL after libhybris
 scripts/build-boot.sh            # kernel (UT build + kernel/sfos.fragment) + recovery-slot boot image
 scripts/build-image.sh           # mic rootfs image -> out/*.rootfs.tar.gz, out/sfos-boot.img
 scripts/check-image.sh           # sanity checks on the image

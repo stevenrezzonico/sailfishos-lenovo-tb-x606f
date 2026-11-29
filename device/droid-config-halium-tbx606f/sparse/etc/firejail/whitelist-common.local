@@ -1,0 +1,17 @@
+# Device nodes that sandboxed apps (sailjail/firejail) need on this hybris
+# device. Without the binder/property nodes droidmedia in the camera app found
+# no cameras ("Camres error: Property camera-device is not an enum").
+# Template: HelloVolla/droid-config-halium-mimameid (MTK; Mali there, PowerVR here).
+whitelist /dev/dri
+whitelist /dev/pvr_sync
+whitelist /dev/pmsg0
+whitelist /dev/ion
+whitelist /dev/binder
+whitelist /dev/hwbinder
+whitelist /dev/vndbinder
+whitelist /dev/__properties__
+whitelist /dev/socket/property_service
+whitelist /dev/random
+whitelist /dev/urandom
+whitelist /dev/shm
+whitelist /dev/ashmem

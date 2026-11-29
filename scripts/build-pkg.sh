@@ -24,8 +24,14 @@ if [ -d "$P/device/$N" ]; then
 			ln -sfn "$tgt" "$SRC/sparse/$lnk"
 		done
 	fi
-	find "$SRC/sparse" -path '*/bin/*' -type f -exec chmod 755 {} +
+	# file modes: everything on /mnt/c shows as 0777 (systemd then warns
+	# "marked executable"), so normalise, then mark the executables
+	find "$SRC/sparse" -type d -exec chmod 755 {} +
+	find "$SRC/sparse" -type f -exec chmod 644 {} +
+	find "$SRC/sparse" -type f \( -path '*/bin/*' -o -path '*/libexec/*' -o -name '*.sh' \) -exec chmod 755 {} +
 fi
+# spec-only packages (no upstream source tree)
+[ -d "$SRC" ] || { [ -d "$P/packages/$N" ] && mkdir -p "$SRC"; }
 [ -d "$SRC" ] || { echo "no source $SRC"; exit 1; }
 if [ -d "$P/packages/$N" ]; then
 	mkdir -p "$SRC/rpm"
