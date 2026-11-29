@@ -1,0 +1,7 @@
+# Sailfish OS has no Android "graphics"/"system" groups, so rules in
+# 70-tbx606f.rules that use them fall back to root-only nodes. The device user
+# (defaultuser) is in "video": the MediaTek hwcomposer opens /dev/mtk_disp_mgr
+# and aborts lipstick with EACCES otherwise (black/logo screen at boot).
+ACTION=="add", KERNEL=="mtk_disp_mgr", OWNER="root", GROUP="video", MODE="0660"
+ACTION=="add", KERNEL=="fb[0-9]*", OWNER="root", GROUP="video", MODE="0660"
+ACTION=="add", KERNEL=="graphics/*", OWNER="root", GROUP="video", MODE="0660"
