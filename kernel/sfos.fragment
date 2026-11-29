@@ -19,6 +19,13 @@ CONFIG_L2TP_V3=y
 # device user had no network. Other Halium Sailfish ports build without it.
 # CONFIG_ANDROID_PARANOID_NETWORK is not set
 
+# --- memory cgroup: Sailfish's tmpfiles rules create /sys/fs/cgroup/memory/
+# noswapping (sailfishos-cgroups.conf). Without MEMCG systemd-tmpfiles-setup
+# fails, is retried and wipes /run/systemd/boot-status, so the user session
+# (lipstick) never starts on a fresh image.
+CONFIG_MEMCG=y
+CONFIG_MEMCG_SWAP=y
+
 # --- recommended: iptables LOG target, systemd device cgroup, fanotify
 CONFIG_NETFILTER_XT_TARGET_LOG=y
 CONFIG_CGROUP_DEVICE=y
