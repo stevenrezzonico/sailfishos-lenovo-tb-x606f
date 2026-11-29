@@ -17,8 +17,10 @@ hybris middleware rebuilt for Android 9. Phase 0 findings: [PHASE0.md](PHASE0.md
 | Sailfish root filesystem | `/userdata/sailfish/rootfs.img` (contains the Halium 9 image) |
 | Sailfish's Android `/data` | `/userdata/sailfish/android-data` |
 
-Start Sailfish from Ubuntu Touch with `sudo reboot recovery`; a normal reboot
-returns to Ubuntu Touch.
+Start Sailfish from Ubuntu Touch with
+`sudo systemctl reboot --reboot-argument=recovery`; a normal reboot returns to
+Ubuntu Touch. The boot image includes the tablet's own SCP firmware (from its
+`scp1` partition, kept outside git), so images with it are for local use only.
 
 ## Build (WSL Debian, user `pmos`)
 

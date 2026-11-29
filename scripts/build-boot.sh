@@ -26,6 +26,15 @@ CMDLINE="bootopt=64S3,32N2,64N2 buildvariant=userdebug ${EXTRA_CMDLINE:-}"
 
 R=$WORK/ramdisk; rm -rf "$R"; mkdir -p "$R/overlay/scripts" "$R/x"
 cp -r "$UT/ramdisk-overlay/." "$R/overlay/"
+# Recovery-slot boots: LK leaves the SCP (sensor hub) off and kernel patch 0001
+# loads it from these initramfs files. They are this tablet's own scp1
+# partition split into loader/firmware (UT port build-attic, not in git):
+# proprietary, so local images only.
+mkdir -p "$R/overlay/lib/firmware"
+for f in tbx606-scp-loader.bin tbx606-scp-fw.bin; do
+	[ -f "$UT/build-attic/lib/firmware/$f" ] || die "missing $UT/build-attic/lib/firmware/$f"
+	cp "$UT/build-attic/lib/firmware/$f" "$R/overlay/lib/firmware/"
+done
 cp "$DL/initrd.img-touch-arm64" "$R/ramdisk.img"
 ( cd "$R/x" && gzip -dc "$R/ramdisk.img" | cpio -id --quiet scripts/halium )
 H=$R/overlay/scripts/halium
@@ -48,6 +57,7 @@ done
 [ "$(grep -c 'userdata/android-data' "$H")" = 0 ] || die "unpatched android-data path left in scripts/halium"
 chmod 755 "$R/overlay/scripts"; chmod 644 "$H"
 find "$R/overlay" -type d -exec chmod 755 {} +
+chmod 644 "$R/overlay/lib/firmware/"*.bin
 ( cd "$R/overlay" && find . | LC_ALL=C sort | cpio -o -H newc -R 0:0 --quiet | gzip -n >> "$R/ramdisk.img" )
 
 mkbootimg --header_version 2 --pagesize 2048 \

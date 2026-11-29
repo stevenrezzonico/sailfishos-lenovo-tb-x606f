@@ -5,7 +5,8 @@
 #     userdata are not touched; the image is sparse, ~1.6 GB of real data)
 #  2. reboot to fastboot and flash sfos-boot.img to `recovery`
 #     (`boot` keeps Ubuntu Touch). The current recovery is dumped first.
-# Boot Sailfish: from UT `sudo reboot recovery`. Back to UT: a normal reboot.
+# Boot Sailfish: from UT `sudo systemctl reboot --reboot-argument=recovery`.
+# Back to UT: a normal reboot.
 # Undo: fastboot flash recovery <backup>, and rm -r /userdata/sailfish from UT.
 # Usage: install-dualboot.sh out/<name>.rootfs.tar.gz out/sfos-boot.img
 set -euo pipefail
@@ -35,4 +36,4 @@ echo "== flash recovery"
 "$SSH" "sudo -n systemctl reboot --reboot-argument=bootloader" || true
 fastboot flash recovery "$BOOT"   # waits for the device itself
 fastboot reboot
-echo "done: Ubuntu Touch boots as before; 'sudo reboot recovery' from UT starts Sailfish OS"
+echo "done: Ubuntu Touch boots as before; 'sudo systemctl reboot --reboot-argument=recovery' from UT starts Sailfish OS"

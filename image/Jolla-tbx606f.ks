@@ -53,12 +53,22 @@ fi
 [ -n "@RELEASE@" ] && ssu release @RELEASE@
 ssu mode 4
 
+# Our Halium 9 packages are built locally and unsigned (as in the generated
+# ssu kickstart: 90_accept_unsigned_packages, 90_zypper_skip_check_access_deleted)
+sed -i /etc/zypp/zypp.conf -e '/^# pkg_gpgcheck =/ c pkg_gpgcheck = off'
+sed -i /etc/zypp/zypper.conf -e '/^# *psCheckAccessDeleted =/ c psCheckAccessDeleted = no'
+
 # Halium initrd: mount this rootfs read-write
 touch /.writable_image
 %end
 
-%post --nochroot
+%post --nochroot --erroronfail
 if [ -n "$IMG_NAME" ]; then
     echo "BUILD: $IMG_NAME" >> $INSTALL_ROOT/etc/meego-release
 fi
+# 99_check_shadow from the generated ssu kickstart: no account may have a password
+if grep -vE '^[^:]+:[*!]{1,2}:' $INSTALL_ROOT/etc/shadow || grep -vE '^[^:]+:x:' $INSTALL_ROOT/etc/passwd; then
+    echo "A USER HAS A PASSWORD SET! THE IMAGE IS NOT SAFE!"; exit 1
+fi
+echo "No passwords set, good."
 %end
