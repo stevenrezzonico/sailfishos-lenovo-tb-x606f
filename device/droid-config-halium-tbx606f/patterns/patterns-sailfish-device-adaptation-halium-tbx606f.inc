@@ -38,8 +38,10 @@ Requires: qt5-qtwayland-wayland_egl
 Requires: qt5-qpa-hwcomposer-plugin
 Requires: qtscenegraph-adaptation
 
-# GStreamer without droid camera/codecs: the Halium 9 droidmedia is older than
-# what Sailfish's gstreamer1.0-droid needs (see PHASE0.md).
+# GStreamer with camera and hardware codecs: gstreamer1.0-droid 0.20251025.0
+# built here against droidmedia 0.20260403.0, the API level of the Halium 9
+# image's libdroidmedia (Jolla's newer gst-droid needs the torch API it lacks).
+Requires: gstreamer1.0-droid >= 0.20251025.0
 Requires: gstreamer1.0
 Requires: gstreamer1.0-plugins-good
 Requires: gstreamer1.0-plugins-base
