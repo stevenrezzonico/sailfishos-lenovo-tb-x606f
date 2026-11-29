@@ -40,7 +40,9 @@ N=$1 SRC=$2 OUT=$3 T=$4
 cd "$SRC"
 spec=$(ls rpm/*.spec | head -1)
 # mb2 shared output directory: RPMs land in $OUT and are used as build deps of later builds
-set -o pipefail
 mb2 -t "$T" --output-dir "$OUT" -s "$spec" build -j"$(nproc)" 2>&1 | tee "$HOME/sfos/mb2-$N.log" | tail -25
+# Success = rpmbuild wrote packages. mb2 can still exit non-zero afterwards from
+# its post-build test step ("None of the selected test suites ... Nothing to do").
+grep -q '^Wrote: ' "$HOME/sfos/mb2-$N.log" || { echo "build of $N produced no RPMs"; exit 1; }
 ls -l "$OUT"
 EOF

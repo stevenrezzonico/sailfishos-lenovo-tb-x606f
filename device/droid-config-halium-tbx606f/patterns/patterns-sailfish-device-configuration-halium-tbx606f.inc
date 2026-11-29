@@ -7,6 +7,12 @@ Requires: patterns-sailfish-device-adaptation-halium-tbx606f
 Requires: patterns-sailfish-applications
 Requires: patterns-sailfish-ui
 
+# Device identity (/etc/hw-release) and SSU defaults: without them ssu-sysinfo
+# reports "hw-release data not found" / "ssu config version 0" and Settings ->
+# WLAN listed no networks although connman had them.
+Requires: droid-hal-version-halium-tbx606f
+Requires: ssu-vendor-data-jolla
+
 # jolla-rnd-device enables usb-moded even before the UI is up (development)
 Requires: jolla-rnd-device
 
